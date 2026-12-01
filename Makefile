@@ -4,9 +4,16 @@ all:
 	mkdir -p build
 
 	arm-none-eabi-gcc \
-	    -mcpu=cortex-m4 \
+	    -mcpu=cortex-m3 \
 	    -mthumb \
 	    -mfloat-abi=soft \
+	    -ffreestanding \
+	    -fno-builtin \
+	    -fno-exceptions \
+	    -fdata-sections \
+	    -ffunction-sections \
+	    -fno-unwind-tables \
+	    -fno-asynchronous-unwind-tables \
 	    -Os \
 	    -g \
 	    -ffreestanding \
@@ -46,4 +53,4 @@ all:
 
 flash:
 	st-flash --format ihex write build/firmware.hex
-	sudo picocom -b 115200 /dev/ttyACM0
+#	sudo picocom -b 115200 /dev/ttyACM0

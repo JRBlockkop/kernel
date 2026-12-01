@@ -1,5 +1,6 @@
 
 #include <stdint.h>
+#include "src/uart.h"
 
 /* Linker symbols */
 extern uint32_t _estack;
@@ -11,6 +12,7 @@ extern uint32_t _ebss;
 
 /* Application entry */
 extern int main(void);
+extern volatile uint32_t system_ticks;
 
 /* Default interrupt handler */
 void Default_Handler(void)
@@ -31,7 +33,10 @@ void UsageFault_Handler(void)__attribute__((weak, alias("Default_Handler")));
 void SVC_Handler(void)       __attribute__((weak, alias("Default_Handler")));
 void DebugMon_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void PendSV_Handler(void)    __attribute__((weak, alias("Default_Handler")));
-void SysTick_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void SysTick_Handler(void)
+{
+    system_ticks++;
+}
 
 /*
  * Vector table:
