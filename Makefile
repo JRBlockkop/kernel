@@ -1,4 +1,3 @@
-
 all:
 	set -euo pipefail
 
@@ -33,9 +32,18 @@ all:
 	    build/kernel.elf \
 	    build/kernel.hex
 
-	echo "Build successful!"
-	echo "ELF: build/kernel.elf"
-	echo "BIN: build/kernel.bin"
-	echo "HEX: build/kernel.hex"
-	st-flash --format ihex write build/kernel.hex
-	echo "FLASHED"
+	arm-none-eabi-objcopy \
+		-I binary \
+		-O ihex \
+		--change-addresses 0x08007000 \
+		build/initfs.bin \
+		build/initfs.hex
+
+	srec_cat \
+		build/kernel.hex -Intel \
+		build/initfs.hex -Intel \
+		-o build/firmware.hex -Intel
+
+flash:
+	st-flash --format ihex write build/firmware.hex
+	sudo picocom -b 115200 /dev/ttyACM0
